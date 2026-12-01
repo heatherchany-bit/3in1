@@ -1,0 +1,71 @@
+Secret Code Pass Looker — How to Open and Run
+================================================
+
+1. Put the file secret_login.py on your computer
+   (for example on the Desktop or in a folder).
+
+2. Open your Python editor (PyCharm, VS Code, or any editor).
+
+3. Open the folder that contains secret_login.py.
+   In PyCharm: File → Open → select the folder.
+
+4. Open the Terminal inside the editor
+   (bottom of the window, or View → Tool Windows → Terminal).
+
+5. Go to the folder if needed:
+
+   cd ~/Desktop
+
+   (or the path where the file is)
+
+6. Install the needed packages (only once):
+
+   python3 -m pip install fastapi uvicorn python-multipart
+
+   If that does not work, try:
+   pip3 install fastapi uvicorn python-multipart
+   or
+   python -m pip install fastapi uvicorn python-multipart
+
+7. Start the app:
+
+   python3 -m uvicorn secret_login:app --host 127.0.0.1 --port 3991 --reload
+
+   If that does not work, try:
+   python -m uvicorn secret_login:app --host 127.0.0.1 --port 3991 --reload
+   or
+   uvicorn secret_login:app --host 127.0.0.1 --port 3991 --reload
+
+   If it says "Could not import module secret_login":
+   - Make sure you are in the same folder as secret_login.py
+   - Run: ls
+   - You should see secret_login.py in the list
+
+   If it says "pip not found" or "python3 not found":
+   - On Mac try: python3
+   - Or install Python from python.org
+
+8. Open your browser and go to:
+
+   http://127.0.0.1:3991
+
+9. Admin login:
+
+   Username: admin
+   Password: admin123
+
+10. To stop the app, press Ctrl + C in the terminal.
+
+Pages
+-----
+- Home:        http://127.0.0.1:3991
+- Member login: http://127.0.0.1:3991/login
+- Admin panel:  http://127.0.0.1:3991/admin
+
+Notes
+-----
+- Admin creates members and gives them Secret Code 1 and Secret Code 2.
+- After 3 wrong tries the account locks.
+- Admin can see the codes, unlock accounts, upload a pass file,
+  use the SMTP mailer, and search businesses.
+- Members who enter the correct codes can download the pass file.
